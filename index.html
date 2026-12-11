@@ -95,7 +95,7 @@
     <div class="block-body">
       <dl class="timeline">
         <dt>2024–2029</dt>
-        <dd><b>Ph.D., Applied Mathematics and Statistics</b>, Stony Brook University. Advised by Prof. <a href="https://scholar.google.com/citations?user=BuNo3NMAAAAJ">Xiangmin Jiao</a> and Prof. <a href="https://scholar.google.com/citations?user=BozYQRYAAAAJ">Charalampos Markakis</a>. Expected May 2028.</dd>
+        <dd><b>Ph.D., Applied Mathematics and Statistics</b>, Stony Brook University. Advised by Prof. <a href="https://scholar.google.com/citations?user=BuNo3NMAAAAJ">Xiangmin Jiao</a> and Prof. <a href="https://scholar.google.com/citations?user=BozYQRYAAAAJ">Charalampos Markakis</a>. Expected May 2029.</dd>
         <dt>2019–2022</dt>
         <dd><b>M.S., Applied Mathematics</b>, University of Puerto Rico at Mayagüez. Thesis on conservative finite difference methods for nonlinear Schrödinger systems, advised by Prof. <a href="https://scholar.google.com/citations?user=IIhaMikAAAAJ">Paul Castillo</a>.</dd>
         <dt>2014–2017</dt>
@@ -109,7 +109,7 @@
     <h2 id="research-h">Research</h2>
     <div class="block-body">
 
-      <!-- ---------------- BSCI ---------------- -->
+      <!-- ---------------- VinT ---------------- -->
       <article class="project">
         <h3>Parallel-in-time integration that preserves geometry</h3>
         <p>
@@ -196,30 +196,32 @@
 
         <p>
           My doctoral work asks whether many time steps can be computed at once without giving up
-          that structure. <em>Batched self-consistent iteration</em> (BSCI) guesses a whole block of
+          that structure. <em>Vectorized-in-time</em> (VinT) Picard iteration guesses a whole block of
           steps, recomputes every step from the guess independently of the others, and reassembles
           the trajectory with a prefix sum, the same operation that adds a list of numbers in
-          logarithmic depth on a parallel machine. At exact convergence it reproduces the sequential
-          Gauss–Legendre or Hermite integrator, so it inherits time symmetry and, for Gauss–Legendre,
-          symplecticity. We showed that batching keeps the asymptotic contraction rate of the
-          sequential solver, and we designed a Hermite-curve initializer so that, at fine steps, a
-          single sweep often suffices. On post-Newtonian two-body Hamiltonians, our C++
-          implementation reaches peak single-core speedups between 2.90× and 6.23× over sequential
-          integrators of the same family and order.
+          logarithmic depth on a parallel machine. Because those independent steps are processed
+          together, they fill the vector (SIMD) units of a single processor core. At exact convergence
+          VinT reproduces the sequential Gauss–Legendre or Hermite integrator, so it inherits time
+          symmetry and, for Gauss–Legendre, symplecticity. We showed that batching keeps the
+          asymptotic contraction rate of the sequential solver, and we designed a Hermite-curve
+          initializer so that, at fine steps, a single sweep often suffices. On post-Newtonian
+          two-body Hamiltonians, our C++ implementation reaches peak single-core speedups between
+          2.7× and 6.0× over sequential integrators of the same family and order, and 4.2× to 5.3×
+          when both must reach the same accuracy.
         </p>
 
         <figure class="viz">
           <div class="figure-panel">
-            <img class="legend" src="assets/img/research/legend.svg" alt="Legend: BSCI-GL4 in purple, RK4 in red.">
+            <img class="legend" src="assets/img/research/legend.svg" alt="Legend: VinT-GL4 in purple, RK4 in red.">
             <div class="pair">
-              <img src="assets/img/research/energy-error.svg" alt="Energy error over 100,000 orbits. RK4 drifts steadily while Gauss–Legendre with BSCI stays bounded.">
-              <img src="assets/img/research/phase-error.svg" alt="Phase error over 100,000 orbits. RK4 crosses one radian after about 5,200 orbits; Gauss–Legendre with BSCI ends at 0.24 radians.">
+              <img src="assets/img/research/energy-error.svg" alt="Energy error over 100,000 orbits. RK4 drifts steadily while Gauss–Legendre with VinT stays bounded.">
+              <img src="assets/img/research/phase-error.svg" alt="Phase error over 100,000 orbits. RK4 crosses one radian after about 5,200 orbits; Gauss–Legendre with VinT ends at 0.24 radians.">
             </div>
           </div>
           <figcaption>
             Energy error (left) and phase error (right) on a circular fourth-order post-Newtonian
             orbit over 10<sup>5</sup> orbits, at comparable computing cost. Fourth-order Gauss–Legendre
-            computed with BSCI keeps the phase error below a quarter radian; RK4 passes one radian
+            computed with VinT keeps the phase error below a quarter radian; RK4 passes one radian
             after about 5,200 orbits.
           </figcaption>
         </figure>
@@ -381,12 +383,12 @@
     <h2 id="pubs-h">Publications</h2>
     <div class="block-body">
 
-      <h3 class="list-title">Manuscript</h3>
+      <h3 class="list-title">Submitted manuscript</h3>
       <ol class="pubs">
         <li>
-          <span class="pub-title">Batched self-consistent iteration for Gauss–Legendre and Hermite integration of Hamiltonian systems.</span>
+          <span class="pub-title">Vectorized-in-time Picard iterations for Gauss–Legendre and Hermite integration of Hamiltonian systems.</span>
           <span class="pub-authors"><b>A. Aguilera</b>, X. Jiao, and C. Markakis.</span>
-          <span class="pub-venue">To be submitted to <i>Numerical Algorithms</i>, 2026.</span>
+          <span class="pub-venue">Submitted, 2026.</span>
         </li>
       </ol>
 
